@@ -1537,3 +1537,86 @@ body {
     line-height: 1 !important;
     margin: 0 !important;
 }
+/* ══════════════════════════════════════════════════════════════════════
+   MODE SELECTOR BAR — Integrasi SKVT + Peta
+   Ditambahkan untuk integrasi: tidak mengubah style komponen SKVT.
+   ══════════════════════════════════════════════════════════════════════ */
+.mode-selector-bar {
+    background: linear-gradient(90deg, rgba(0, 22, 60, 0.97) 0%, rgba(0, 38, 90, 0.97) 100%);
+    border-bottom: 1px solid rgba(0, 168, 232, 0.25);
+    padding: 8px 0;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.mode-selector-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mode-selector-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.mode-selector-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid rgba(0, 168, 232, 0.35);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+}
+
+.mode-btn:hover {
+    background: rgba(0, 168, 232, 0.15);
+    border-color: rgba(0, 168, 232, 0.6);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.mode-btn.mode-btn-active {
+    background: linear-gradient(135deg, #0056A3, #00A3E0);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 163, 224, 0.4);
+    cursor: default;
+}
+
+.mode-btn.mode-btn-active:hover {
+    transform: none;
+    box-shadow: 0 2px 10px rgba(0, 163, 224, 0.4);
+}
+
+@media (max-width: 600px) {
+    .mode-selector-label { display: none; }
+    .mode-selector-bar { padding: 6px 0; }
+    .mode-btn { font-size: 0.78rem; padding: 5px 12px; }
+}

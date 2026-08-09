@@ -869,3 +869,89 @@ body {
 
 /* Utilities */
 .hidden { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   MODE SELECTOR BAR — Integrasi SKVT + Peta
+   Ditambahkan untuk integrasi: tidak mengubah style komponen Peta.
+   ══════════════════════════════════════════════════════════════════════ */
+.mode-selector-bar {
+    background: linear-gradient(90deg, rgba(17, 24, 39, 0.97) 0%, rgba(31, 41, 55, 0.97) 100%);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 8px 0;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.mode-selector-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.mode-selector-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.mode-selector-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid rgba(59, 130, 246, 0.3);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    transition: all 0.2s ease;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+}
+
+.mode-btn:hover {
+    background: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.55);
+    color: #ffffff;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.mode-btn.mode-btn-active {
+    background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+    cursor: default;
+}
+
+.mode-btn.mode-btn-active:hover {
+    transform: none;
+    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+}
+
+@media (max-width: 600px) {
+    .mode-selector-label { display: none; }
+    .mode-selector-bar { padding: 6px 0; }
+    .mode-btn { font-size: 0.78rem; padding: 5px 12px; }
+}

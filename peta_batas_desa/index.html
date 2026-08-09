@@ -39,16 +39,31 @@
         <span id="api-status-text">Menghubungkan Server...</span>
       </div>
 
-      <a href="http://localhost:8000" target="_blank" class="btn btn-sm btn-secondary-header" title="Buka Veridoc SKVT">
+      <a href="/" target="_blank" class="btn btn-sm btn-secondary-header" title="Buka Veridoc SKVT">
         <i class="fa-solid fa-shield-halved"></i> Veridoc SKVT
       </a>
     </div>
   </div>
 </header>
 
-<!-- ================================================================
-     MAIN WORKSPACE (DOCUMENT INSPECTION VIEW)
-     ================================================================ -->
+<!-- ══════════════════════════════════════════════════════════════
+     MODE SELECTOR — Pilih Jenis Pemeriksaan
+     Tambahan untuk integrasi: tidak mengubah alur kerja Peta.
+     ══════════════════════════════════════════════════════════════ -->
+<div class="mode-selector-bar" id="mode-selector-bar" role="navigation" aria-label="Pilih Mode Pemeriksaan">
+  <div class="container-fluid mode-selector-inner">
+    <span class="mode-selector-label"><i class="fa-solid fa-layer-group"></i> Mode Pemeriksaan:</span>
+    <div class="mode-selector-btns">
+      <a href="/" class="mode-btn" id="mode-btn-skvt" title="Buka Veridoc Pemeriksaan Dokumen SKVT">
+        <i class="fa-solid fa-shield-halved"></i> Pemeriksaan Dokumen SKVT
+      </a>
+      <button type="button" class="mode-btn mode-btn-active" id="mode-btn-peta" aria-current="page" title="Pemeriksaan Peta Batas Desa (Halaman Ini)">
+        <i class="fa-solid fa-map"></i> Pemeriksaan Peta
+      </button>
+    </div>
+  </div>
+</div>
+
 <main class="main-workspace">
   <div class="container-fluid">
 
@@ -66,13 +81,13 @@
         <!-- Dropzone -->
         <div class="dropzone" id="drop-zone">
           <div class="drop-illustration">
-            <i class="fa-solid fa-file-pdf pdf-ic" style="font-size:3rem; color:#DC2626;"></i>
+            <i class="fa-solid fa-file-o pdf-ic" style="font-size:3rem; color:#DC2626;"></i>
           </div>
           <h3>Seret Berkas Dokumen PDF Ke Sini</h3>
           <p>atau klik tombol di bawah untuk memilih file PDF dari komputer Anda</p>
 
           <div class="allowed-formats-pills">
-            <span class="pill" style="background:#FEF2F2; color:#DC2626; border-color:#FCA5A5;"><i class="fa-solid fa-file-pdf"></i> Format PDF (.pdf)</span>
+            <span class="pill" style="background:#FEF2F2; color:#DC2626; border-color:#FCA5A5;"><i class="fa-solid fa-file-o"></i> Format PDF (.pdf)</span>
           </div>
 
           <button type="button" class="btn btn-primary" id="btn-browse">
@@ -161,7 +176,7 @@
           <div class="viewer-card">
             <div class="viewer-header">
               <div class="viewer-title">
-                <i class="fa-solid fa-file-pdf" style="color:#EF4444; font-size:1.1rem;"></i>
+                <i class="fa-solid fa-file-o" style="color:#EF4444; font-size:1.1rem;"></i>
                 <span>Pratinjau Dokumen PDF Peta</span>
               </div>
               <div class="viewer-controls">
@@ -175,7 +190,7 @@
             <div class="viewer-body" id="viewer-container">
               <!-- Render PDF Viewer -->
               <div class="viewer-placeholder" id="viewer-placeholder">
-                <i class="fa-solid fa-file-pdf" style="font-size:3rem; color:#EF4444; margin-bottom:10px;"></i>
+                <i class="fa-solid fa-file-o" style="font-size:3rem; color:#EF4444; margin-bottom:10px;"></i>
                 <p>Memuat Pratinjau Dokumen PDF...</p>
               </div>
               <iframe id="doc-preview-iframe" class="preview-frame hidden" title="Pratinjau Peta PDF"></iframe>

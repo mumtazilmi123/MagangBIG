@@ -46,6 +46,24 @@
         </div>
     </header>
 
+    <!-- ══════════════════════════════════════════════════════════════
+         MODE SELECTOR — Pilih Jenis Pemeriksaan
+         Tambahan untuk integrasi: tidak mengubah alur kerja SKVT.
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="mode-selector-bar" id="mode-selector-bar" role="navigation" aria-label="Pilih Mode Pemeriksaan">
+        <div class="container mode-selector-inner">
+            <span class="mode-selector-label"><i class="fa-solid fa-layer-group"></i> Mode Pemeriksaan:</span>
+            <div class="mode-selector-btns">
+                <button type="button" class="mode-btn mode-btn-active" id="mode-btn-skvt" aria-current="page" title="Pemeriksaan Dokumen SKVT (Halaman Ini)">
+                    <i class="fa-solid fa-shield-halved"></i> Pemeriksaan Dokumen SKVT
+                </button>
+                <a href="/peta/" class="mode-btn" id="mode-btn-peta" title="Buka Pemeriksaan Peta Batas Desa">
+                    <i class="fa-solid fa-map"></i> Pemeriksaan Peta
+                </a>
+            </div>
+        </div>
+    </div>
+
     <main class="container main-content">
         <!-- Upload Section -->
         <section class="upload-section" id="upload-section">
@@ -139,7 +157,7 @@
                     <h3><i class="fa-solid fa-download"></i> Unduh & Ekspor Hasil Audit</h3>
                 </div>
                 <div class="exporter-buttons">
-                    <button type="button" id="btn-download-pdf" class="btn btn-pdf"><i class="fa-solid fa-file-pdf"></i> PDF Laporan Audit</button>
+                    <button type="button" id="btn-download-pdf" class="btn btn-pdf"><i class="fa-solid fa-file-o"></i> PDF Laporan Audit</button>
                     <button type="button" id="btn-export-geojson" class="btn btn-gis"><i class="fa-solid fa-globe"></i> GeoJSON</button>
                     <button type="button" id="btn-export-kml" class="btn btn-gis"><i class="fa-solid fa-earth-americas"></i> KML</button>
                     <button type="button" id="btn-export-csv" class="btn btn-gis"><i class="fa-solid fa-file-csv"></i> CSV</button>
@@ -174,7 +192,7 @@
                 <div style="margin-top:20px; padding:18px 24px; background:linear-gradient(135deg, #0056A3, #003B73); border-radius:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; box-shadow:0 4px 16px rgba(0,86,163,0.25);">
                     <div style="display:flex; align-items:center; gap:14px;">
                         <div style="width:48px; height:48px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:1.5rem;">
-                            <i class="fa-solid fa-file-pdf"></i>
+                            <i class="fa-solid fa-file-o"></i>
                         </div>
                         <div>
                             <h4 style="color:#ffffff; font-size:1.05rem; font-weight:700; margin:0 0 4px 0;">Unduh Laporan Audit Konsolidasi Batch</h4>
@@ -435,7 +453,7 @@
                 </div>
                 <div class="progress-steps-list" id="modal-progress-steps">
                     <div class="progress-step-item pending" id="step-1">
-                        <div class="step-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div class="step-icon"><i class="fa-solid fa-file-o"></i></div>
                         <div class="step-content">
                             <div class="step-title">1. Membaca & Extract Struktur PDF</div>
                             <div class="step-desc">Mengekstrak halaman, teks vektor, tabel koordinat, dan objek gambar map...</div>

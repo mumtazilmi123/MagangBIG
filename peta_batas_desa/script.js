@@ -5,7 +5,7 @@
 'use strict';
 
 // ── State ──
-const API_BASE = 'http://localhost:8001';
+const API_BASE = '';  // Relative URL — bekerja di server mana pun (integrasi satu port)
 let currentAuditData = null;
 let currentFilter = 'all';
 let selectedFile = null;

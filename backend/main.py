@@ -411,6 +411,28 @@ async def get_spatial_db():
 async def health_check():
     return {"status": "ok", "app": "Veridoc", "version": "3.5.0"}
 
+# ═══════════════════════════════════════════════════════════════════════
+# INTEGRASI PROGRAM B — PEMERIKSAAN PETA BATAS DESA
+# Endpoint /api/peta/audit dan /api/peta/health di-include langsung
+# ke app utama via peta_router.py (adapter tipis).
+# Logika audit peta tetap sepenuhnya di peta_audit/modules/.
+# ═══════════════════════════════════════════════════════════════════════
+try:
+    from peta_router import peta_router
+    app.include_router(peta_router)
+    logger.info("Program B (Pemeriksaan Peta) berhasil di-include via peta_router")
+except Exception as _peta_err:
+    logger.warning(f"Gagal menyertakan Program B (Pemeriksaan Peta): {_peta_err}")
+
+# Mount frontend Program B (Pemeriksaan Peta) di /peta/
+peta_frontend_path = os.path.join(os.path.dirname(__file__), '..', 'peta_batas_desa')
+if os.path.isdir(peta_frontend_path):
+    app.mount("/peta", StaticFiles(directory=peta_frontend_path, html=True), name="frontend_peta")
+    logger.info(f"Frontend Peta tersedia di /peta → {peta_frontend_path}")
+else:
+    logger.warning(f"Direktori frontend peta tidak ditemukan: {peta_frontend_path}")
+
+# Mount frontend Program A (Pemeriksaan SKVT) — harus paling akhir (catch-all)
 frontend_path = os.path.join(os.path.dirname(__file__), '..', 'frontend')
 app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
