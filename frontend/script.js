@@ -626,23 +626,78 @@ document.addEventListener('DOMContentLoaded', function() {
         renderWilayahConsistencyAudit(data.wilayah_consistency_audit);
 
 
-        // Tab 6: Coordinates
+        // Tab 6: Coordinates — Tabel Titik Kartometrik
         const tbodySamples = document.getElementById('samples-tbody');
+        const coordEmpty = document.getElementById('coord-empty-state');
+        const coordTotalEl = document.getElementById('coord-total-titik');
+        const coordZonaEl = document.getElementById('coord-zona-utm');
+        const coordCe95El = document.getElementById('coord-ce95-val');
+
+        // Isi card statistik tab koordinat
+        if (coordTotalEl) coordTotalEl.textContent = (data.total_points || 0) + ' Titik';
+        if (coordCe95El) coordCe95El.textContent = `${(data.ce95 || 0).toFixed(4)} m`;
+
+        // Ambil zona UTM unik dari samples
+        const zonaSet = new Set((data.samples || []).map(s => s.zone).filter(z => z && z !== '-'));
+        if (coordZonaEl) coordZonaEl.textContent = zonaSet.size > 0 ? Array.from(zonaSet).join(', ') : 'Auto';
+
         if (tbodySamples) {
             tbodySamples.innerHTML = '';
-            (data.samples || []).forEach(s => {
-                const tr = document.createElement('tr');
-                const gmapUrl = `https://www.google.com/maps/place/${s.lat_dd},${s.lon_dd}`;
-                tr.innerHTML = `
-                    <td><strong>Titik #${s.index}</strong><br><small style="color:var(--text-secondary);">${s.code}</small><br><span class="anomaly-page-badge">Hal ${s.page}</span></td>
-                    <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${s.lat_dms}<br>${s.lon_dms}</td>
-                    <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${s.doc_x}<br>${s.doc_y}</td>
-                    <td style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">${s.calc_x}<br>${s.calc_y}<br><small style="color:var(--accent-blue);">γ: ${s.meridian_convergence_sec || 0}"</small></td>
-                    <td><a href="${gmapUrl}" target="_blank" class="btn btn-browse" style="padding:5px 12px;font-size:0.78rem;"><i class="fa-solid fa-map-location-dot"></i></a></td>
-                `;
-                tbodySamples.appendChild(tr);
-            });
+            const samples = data.samples || [];
+
+            if (samples.length === 0) {
+                if (coordEmpty) coordEmpty.classList.remove('hidden');
+            } else {
+                if (coordEmpty) coordEmpty.classList.add('hidden');
+                samples.forEach(s => {
+                    const tr = document.createElement('tr');
+                    const gmapUrl = `https://www.google.com/maps/place/${s.lat_dd},${s.lon_dd}`;
+
+                    // Color coding dX / dY
+                    const dxVal = parseFloat(s.dx) || 0;
+                    const dyVal = parseFloat(s.dy) || 0;
+                    const dxColor = dxVal < 0.05 ? '#059669' : (dxVal < 0.5 ? '#D97706' : '#DC2626');
+                    const dyColor = dyVal < 0.05 ? '#059669' : (dyVal < 0.5 ? '#D97706' : '#DC2626');
+                    const dxBg   = dxVal < 0.05 ? '#f0fdf4' : (dxVal < 0.5 ? '#fffbeb' : '#fef2f2');
+                    const dyBg   = dyVal < 0.05 ? '#f0fdf4' : (dyVal < 0.5 ? '#fffbeb' : '#fef2f2');
+
+                    tr.innerHTML = `
+                        <td style="text-align:center; font-weight:700; color:#475569; white-space:nowrap;">${s.index}</td>
+                        <td style="white-space:nowrap;">
+                            <code style="color:#0056A3; font-size:0.8rem; font-weight:600; white-space:nowrap;">${s.code}</code>
+                        </td>
+                        <td style="text-align:center; white-space:nowrap;"><span class="anomaly-page-badge" style="white-space:nowrap;">Hal ${s.page}</span></td>
+                        <td style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.6; white-space:nowrap;">
+                            <span style="color:#64748b; font-weight:600;">Lat:</span> ${s.lat_dms}<br>
+                            <span style="color:#64748b; font-weight:600;">Lon:</span> ${s.lon_dms}
+                        </td>
+                        <td style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.6; white-space:nowrap;">
+                            <span style="color:#64748b; font-weight:600;">Lat:</span> ${(s.lat_dd||0).toFixed(6)}°<br>
+                            <span style="color:#64748b; font-weight:600;">Lon:</span> ${(s.lon_dd||0).toFixed(6)}°
+                        </td>
+                        <td style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.6; color:#0056A3; white-space:nowrap;">
+                            <span style="font-weight:600;">X:</span> ${typeof s.doc_x === 'number' ? s.doc_x.toFixed(3) : s.doc_x}<br>
+                            <span style="font-weight:600;">Y:</span> ${typeof s.doc_y === 'number' ? s.doc_y.toFixed(3) : s.doc_y}
+                        </td>
+                        <td style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; line-height:1.6; color:#059669; white-space:nowrap;">
+                            <span style="font-weight:600;">X:</span> ${typeof s.calc_x === 'number' ? s.calc_x.toFixed(3) : s.calc_x}<br>
+                            <span style="font-weight:600;">Y:</span> ${typeof s.calc_y === 'number' ? s.calc_y.toFixed(3) : s.calc_y}
+                        </td>
+                        <td style="text-align:center; background:${dxBg}; white-space:nowrap;">
+                            <span style="color:${dxColor}; font-weight:700; font-family:'JetBrains Mono',monospace; font-size:0.8rem;">${dxVal.toFixed(4)}</span>
+                        </td>
+                        <td style="text-align:center; background:${dyBg}; white-space:nowrap;">
+                            <span style="color:${dyColor}; font-weight:700; font-family:'JetBrains Mono',monospace; font-size:0.8rem;">${dyVal.toFixed(4)}</span>
+                        </td>
+                        <td style="text-align:center; font-size:0.78rem; font-weight:600; color:#475569; white-space:nowrap;">${s.zone || '-'}</td>
+                        <td style="text-align:center; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#7C3AED; white-space:nowrap;">${(s.meridian_convergence_sec || 0).toFixed(1)}″</td>
+                        <td style="text-align:center; white-space:nowrap;"><a href="${gmapUrl}" target="_blank" class="btn btn-browse" style="padding:5px 10px;font-size:0.72rem;" title="Buka di Google Maps"><i class="fa-solid fa-map-location-dot"></i></a></td>
+                    `;
+                    tbodySamples.appendChild(tr);
+                });
+            }
         }
+
 
         setupExporters(data);
         const pathEl = document.getElementById('res-saved-path');

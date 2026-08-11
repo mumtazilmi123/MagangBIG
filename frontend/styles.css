@@ -86,6 +86,8 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    padding-top: 44px;
+    padding-bottom: 50px;
 }
 
 .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
@@ -1542,15 +1544,20 @@ body {
    Ditambahkan untuk integrasi: tidak mengubah style komponen SKVT.
    ══════════════════════════════════════════════════════════════════════ */
 .mode-selector-bar {
-    background: linear-gradient(90deg, rgba(0, 22, 60, 0.97) 0%, rgba(0, 38, 90, 0.97) 100%);
+    background: linear-gradient(90deg, rgba(0, 22, 60, 0.98) 0%, rgba(0, 38, 90, 0.98) 100%);
     border-bottom: 1px solid rgba(0, 168, 232, 0.25);
     padding: 8px 0;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 900;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 10000;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
+
 
 .mode-selector-inner {
     display: flex;

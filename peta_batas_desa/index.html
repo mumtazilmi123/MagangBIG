@@ -15,40 +15,8 @@
 </head>
 <body class="theme-inspection">
 
-<!-- ================================================================
-     APP HEADER / NAVBAR
-     ================================================================ -->
-<header class="app-header">
-  <div class="container-fluid header-inner">
-    <div class="brand">
-      <div class="brand-badge-seal">
-        <i class="fa-solid fa-stamp"></i>
-      </div>
-      <div class="brand-text">
-        <h1>
-          Pemeriksaan Dokumen Peta Batas Desa
-          <span class="header-tag"><i class="fa-solid fa-file-contract"></i> Standard Template BIG</span>
-        </h1>
-        <div class="brand-sub">Lembar Pengecekan Komponen Wajib Kartografi &amp; Evaluasi Spasial</div>
-      </div>
-    </div>
-
-    <div class="header-right">
-      <div class="api-status-pill" id="api-status-pill">
-        <span class="status-dot" id="api-status-dot"></span>
-        <span id="api-status-text">Menghubungkan Server...</span>
-      </div>
-
-      <a href="/" target="_blank" class="btn btn-sm btn-secondary-header" title="Buka Veridoc SKVT">
-        <i class="fa-solid fa-shield-halved"></i> Veridoc SKVT
-      </a>
-    </div>
-  </div>
-</header>
-
 <!-- ══════════════════════════════════════════════════════════════
      MODE SELECTOR — Pilih Jenis Pemeriksaan
-     Tambahan untuk integrasi: tidak mengubah alur kerja Peta.
      ══════════════════════════════════════════════════════════════ -->
 <div class="mode-selector-bar" id="mode-selector-bar" role="navigation" aria-label="Pilih Mode Pemeriksaan">
   <div class="container-fluid mode-selector-inner">
@@ -64,27 +32,48 @@
   </div>
 </div>
 
+<!-- ================================================================
+     APP HEADER / NAVBAR
+     ================================================================ -->
+<header class="app-header">
+  <div class="container-fluid header-inner">
+    <div class="brand">
+      <div class="brand-badge-seal">
+        <i class="fa-solid fa-stamp"></i>
+      </div>
+      <div class="brand-text">
+        <h1>
+          Pemeriksaan Dokumen Peta Batas Desa
+        </h1>
+        <div class="brand-sub">Lembar Pengecekan Komponen Kartografi</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
 <main class="main-workspace">
   <div class="container-fluid">
 
     <!-- ── UPLOAD DOKUMEN PANEL (Kondisi Awal) ── -->
     <section class="upload-panel-container" id="upload-section">
       <div class="upload-sheet">
-        <div class="sheet-header">
+        <!-- <div class="sheet-header">
           <div class="sheet-icon"><i class="fa-solid fa-file-circle-plus"></i></div>
           <div>
             <h2>Pilih &amp; Unggah Dokumen Peta</h2>
             <p>Unggah berkas Peta Batas Desa (Format PDF) untuk memulai inspeksi otomatis</p>
           </div>
-        </div>
+        </div> -->
 
         <!-- Dropzone -->
         <div class="dropzone" id="drop-zone">
-          <div class="drop-illustration">
-            <i class="fa-solid fa-file-o pdf-ic" style="font-size:3rem; color:#DC2626;"></i>
+          <div class="drop-icon-wrapper">
+            <div class="drop-icon-bg"></div>
+            <i class="fa-solid fa-cloud-arrow-up drop-icon-main" id="upload-icon-element"></i>
           </div>
-          <h3>Seret Berkas Dokumen PDF Ke Sini</h3>
-          <p>atau klik tombol di bawah untuk memilih file PDF dari komputer Anda</p>
+          <h2>Unggah Berkas Dokumen PDF</h2>
+          <p>Seret atau klik tombol di bawah untuk memilih file PDF dari komputer Anda</p>
 
           <div class="allowed-formats-pills">
             <span class="pill" style="background:#FEF2F2; color:#DC2626; border-color:#FCA5A5;"><i class="fa-solid fa-file-o"></i> Format PDF (.pdf)</span>
@@ -123,7 +112,7 @@
       </div>
 
       <!-- Informasi Parameter Wajib -->
-      <div class="parameters-preview-grid">
+      <!-- <div class="parameters-preview-grid">
         <div class="param-card">
           <i class="fa-solid fa-heading"></i>
           <h4>Judul &amp; Identitas Wilayah</h4>
@@ -144,7 +133,7 @@
           <h4>Legenda &amp; Batas</h4>
           <p>Legenda, Inset, &amp; Titik Kartometrik</p>
         </div>
-      </div>
+      </div> -->
     </section>
 
     <!-- ── SPLIT WORKSPACE INSPEKSI DOKUMEN (Muncul Setelah Audit) ── -->
@@ -347,9 +336,9 @@
     <div class="steps-list">
       <div class="step-item" id="step-item-0"><span class="step-num" id="step-dot-0">1</span> <span>Preprocessing PDF &amp; Visual Rendering</span></div>
       <div class="step-item" id="step-item-1"><span class="step-num" id="step-dot-1">2</span> <span>Pintasan OCR &amp; Pembacaan Teks Vektor</span></div>
-      <div class="step-item" id="step-item-2"><span class="step-num" id="step-dot-2">3</span> <span>Deteksi Layout, Panel &amp; Grid Peta</span></div>
+      <div class="step-item" id="step-item-2"><span class="step-num" id="step-dot-2">3</span> <span>Deteksi Layout &amp; Panel</span></div>
       <div class="step-item" id="step-item-3"><span class="step-num" id="step-dot-3">4</span> <span>Computer Vision Arah Utara, Skala, Inset</span></div>
-      <div class="step-item" id="step-item-4"><span class="step-num" id="step-dot-4">5</span> <span>Evaluasi 16 Komponen Wajib BIG</span></div>
+      <!-- <div class="step-item" id="step-item-4"><span class="step-num" id="step-dot-4">5</span> <span>Evaluasi 16 Komponen Wajib BIG</span></div> -->
       <div class="step-item" id="step-item-5"><span class="step-num" id="step-dot-5">6</span> <span>Ekstraksi Tabel Koordinat Titik Kartometrik</span></div>
       <div class="step-item" id="step-item-6"><span class="step-num" id="step-dot-6">7</span> <span>Penyusunan Lembar Hasil Pemeriksaan</span></div>
     </div>
